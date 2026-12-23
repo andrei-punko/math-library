@@ -198,6 +198,11 @@ void SaveCorrelationFunc(CMatrix &A, char *fname, double precision)
 	assert(0<precision && precision<=1 && A.GetM()>=1);
 	
 	double Min = A.Min(), Max = A.Max();
+	if(Max == Min)
+	{
+		Min -= 0.5;
+		Max += 0.5;
+	}
 	CInterval AB(Min, Max, (Max-Min)*precision);
 	CMatrix P(AB.N(),2);			//Частоты
 	P = 0;
@@ -209,7 +214,7 @@ void SaveCorrelationFunc(CMatrix &A, char *fname, double precision)
 		
 		if(num_of_f_i != AB.N())	//CInterval включает обе границы диапазона 0..N; CMatrix - только 0
 		{
-			P(num_of_f_i,0) = A(i);
+			P(num_of_f_i,0) = AB.X(num_of_f_i) + 0.5*AB.H();
 			P(num_of_f_i,1) += 1;
 		}
 	}
