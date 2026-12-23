@@ -207,19 +207,17 @@ void SaveCorrelationFunc(CMatrix &A, const char *fname, double precision)
 	{
 		double f_i = A(i);
 		int num_of_f_i = AB.i(f_i);
+		if(num_of_f_i >= AB.N()) num_of_f_i = AB.N() - 1;	//Включаем верхнюю границу в последний столбик
 		
-		if(num_of_f_i != AB.N())	//CInterval включает обе границы диапазона 0..N; CMatrix - только 0
-		{
-			P(num_of_f_i,0) = AB.X(num_of_f_i) + 0.5*AB.H();
-			P(num_of_f_i,1) += 1;
-		}
+		P(num_of_f_i,0) = AB.X(num_of_f_i) + 0.5*AB.H();
+		P(num_of_f_i,1) += 1;
 	}
 	
-	//Нормировка
+	//Нормировка на общее число отсчетов
 	//
-	double max = P(0,1);
-	for(int i=1; i<P.GetM(); i++) if(P(i,1) > max) max = P(i,1);
-	for(int i=0; i<P.GetM(); i++) P(i,1) /= max;
+	double total = 0;
+	for(int i=0; i<P.GetM(); i++) total += P(i,1);
+	for(int i=0; i<P.GetM(); i++) P(i,1) /= total;
 	
 	P.Save(fname);
 }
