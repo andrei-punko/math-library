@@ -175,7 +175,7 @@ private:
 class CLattice
 {
 public:
-	CLattice(double L, double (*V)(double), double (*dV_dr)(double)): L(L),L_2(L/2.),V(V),dV_dr(dV_dr),N(0) {};
+	CLattice(double L, double (*V)(double), double (*dV_dr)(double)): L(L),L_2(L/2.),V(V),dV_dr(dV_dr),N(0),lastU(0) {};
 	CLattice(CLattice &);
 	~CLattice() {};
 	

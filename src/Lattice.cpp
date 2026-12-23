@@ -112,6 +112,7 @@ CLattice &CLattice::operator=(CLattice &right)
 		dV_dr = right.dV_dr;
 		XYZ = right.XYZ;
 		VXYZ = right.VXYZ;
+		lastU = right.lastU;
 	}
 	return *this;
 }
