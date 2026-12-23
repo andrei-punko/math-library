@@ -75,7 +75,7 @@ double CTabFunc::D3(double x)
 
 double CTabFunc::Simpson()
 {
-	if(!(N%2)) Conversion(N+1);		//Интегрируем по Симпсону; интервал должен состоять из четного числа частей
+	if(N%2) Conversion(N+1);		//Интегрируем по Симпсону; интервал должен состоять из четного числа частей
 	double h1,h2, I = 0;
 
 	for(int i=1; i<N; i+=2)
