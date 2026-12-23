@@ -103,7 +103,7 @@ double CTabFunc::F(double x)
 	return h2;
 }
 
-void CTabFunc::SaveFunc(char *fname)
+void CTabFunc::SaveFunc(const char *fname)
 {
 	M.Save(fname, false);
 }

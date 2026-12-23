@@ -26,7 +26,7 @@ public:
 	double D3(double x);
 	double Simpson();
 	double F(double x);
-	void SaveFunc(char *fname);
+	void SaveFunc(const char *fname);
 	void SaveFunc(CMatrix &m);
 	void Conversion(int size);
 

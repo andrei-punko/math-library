@@ -57,7 +57,7 @@ double CApprox::getDelta()
 	return pow(s1/s2, 0.5);
 }
 
-void CApprox::Save(CInterval &AB, char *fname)
+void CApprox::Save(CInterval &AB, const char *fname)
 {
 	ofstream f(fname);
 	for(int i=0; i<=AB.N(); i++) f<< AB.X(i) <<" "<< getF(AB.X(i)) <<"\n";

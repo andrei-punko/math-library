@@ -13,6 +13,6 @@
 
 //	Решение ОДУ первого порядка
 //
-void SolveODE(CInterval AB, double U0, double (*fn)(double, double), char *fname);
+void SolveODE(CInterval AB, double U0, double (*fn)(double, double), const char *fname);
 
 #endif

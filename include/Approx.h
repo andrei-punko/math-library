@@ -26,7 +26,7 @@ public:
 	void Approximate(int n=1);
 	double getF(double x);
 	double getDelta();
-	void Save(CInterval &AB, char *fname);
+	void Save(CInterval &AB, const char *fname);
 	
 private:
 	CMatrix M,Ak;

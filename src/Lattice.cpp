@@ -84,9 +84,10 @@ void CLattice::SetTemperature(double T, double gamma)
 	for(int i=0; i<N; i++)
 	{
 		double					//Введены сферические координаты
-			phi = my_rand(0,ScCs::PI),
-			teta = my_rand(0,ScCs::PI),
-			V[3] = {sin(teta)*cos(phi), sin(teta)*sin(phi), cos(teta)};
+			phi = my_rand(0, 2*ScCs::PI),
+			cos_teta = my_rand(-1, 1),
+			sin_teta = sqrt(1 - cos_teta*cos_teta),
+			V[3] = {sin_teta*cos(phi), sin_teta*sin(phi), cos_teta};
 		
 		for(int k=0; k<3; k++) V_mc[k] += (VXYZ(i,k) = (i%divider ? 0 : V0*V[k]));
 	}
@@ -130,7 +131,7 @@ double CLattice::getE_k()
 	return E_k/2.;
 }
 
-void CLattice::SaveKr(char *fname, double precision)
+void CLattice::SaveKr(const char *fname, double precision)
 {
 	int Size = N*(N-1)>>1, count = 0;
 	CMatrix Ri(Size);

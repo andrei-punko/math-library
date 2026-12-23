@@ -7,8 +7,6 @@
 #include "Constants.h"
 #include "Engine.h"
 
-#define L(x1,x2)	(fabs(x1-x2))
-
 using namespace std;
 
 void Progonka(int N, CMatrix &A,CMatrix &B,CMatrix &C,CMatrix &F, double m1,double n1,double m2,double n2, CMatrix &Y)
@@ -138,62 +136,60 @@ double mDET(CMatrix &A)
 
 double FindMinMax(CInterval &AB, double(*f)(double), int find_max)
 {
-	double x[4];
-	x[0] = AB.X1(); x[2] = AB.X2();
-	x[1] = x[0] + 2/(3+sqrt(5))*(x[2]-x[0]);
+	const double phi = (sqrt(5.) - 1.)/2.;
+	const double sign = (find_max > 0) ? 1. : -1.;
 
-	while(x[2]-x[0]>AB.H())
+	double a = AB.X1(), b = AB.X2();
+	double x1 = b - phi*(b - a);
+	double x2 = a + phi*(b - a);
+	double f1 = sign*f(x1);
+	double f2 = sign*f(x2);
+
+	while(b - a > AB.H())
 	{
-		x[3] = x[0]+x[2]-x[1];	
-		int	m_i = 0, f_i = 0;
-	
-		//поиск минимальной из 4 точек
-		for(int i=1; i<4; i++) if(find_max*(f(x[i])-f(x[m_i])) > 0) m_i = i;
-
-		//поиск наиболее удаленной от минимума точки
-		for(int i=1; i<4; i++) if(L(x[m_i],x[i]) > L(x[m_i],x[f_i])) f_i = i;
-
-		//перенумеровываем точки, чтобы наиболее удаленная стала 4-й
-		if(f_i!=3) x[f_i] = x[3];
-
-		//упорядочение
-		double d;
-
-		for(m_i=0; m_i<=1; m_i++)
+		if(f1 < f2)
 		{
-			int min = m_i;
-			for(int i=1; i<=2; i++) if(x[i]<x[m_i]) min = i;
-
-			d = x[min];
-			x[min] = x[m_i];
-			x[m_i] = d;
+			a = x1;
+			x1 = x2;
+			f1 = f2;
+			x2 = a + phi*(b - a);
+			f2 = sign*f(x2);
+		}
+		else
+		{
+			b = x2;
+			x2 = x1;
+			f2 = f1;
+			x1 = b - phi*(b - a);
+			f1 = sign*f(x1);
 		}
 	}
-	return 0.5*(x[2]+x[0]);
+
+	return (f1 > f2) ? x1 : x2;
 }
 
-void SaveFunc(CInterval &AB, double (*func)(int), char *fname)
+void SaveFunc(CInterval &AB, double (*func)(int), const char *fname)
 {
 	ofstream f(fname);
 	for(int i=0; i<=AB.N(); i++) f<< AB.X(i) <<" "<< func(i) <<"\n";
 	f.close();
 }
 
-void SaveFunc(CInterval &AB, double (*func)(double), char *fname)
+void SaveFunc(CInterval &AB, double (*func)(double), const char *fname)
 {
 	ofstream f(fname);
 	for(int i=0; i<=AB.N(); i++) f<< AB.X(i) <<" "<< func(AB.X(i)) <<"\n";
 	f.close();
 }
 
-void SaveFunc(CInterval &t, double(*x)(double), double (*func)(double), char *fname)
+void SaveFunc(CInterval &t, double(*x)(double), double (*func)(double), const char *fname)
 {
 	ofstream f(fname);
 	for(int i=0; i<=t.N(); i++) f<< x( t.X(i) )<<" "<< func( t.X(i) ) <<"\n";
 	f.close();
 }
 
-void SaveCorrelationFunc(CMatrix &A, char *fname, double precision)
+void SaveCorrelationFunc(CMatrix &A, const char *fname, double precision)
 {
 	assert(0<precision && precision<=1 && A.GetM()>=1);
 	
@@ -228,7 +224,7 @@ void SaveCorrelationFunc(CMatrix &A, char *fname, double precision)
 	P.Save(fname);
 }
 
-void SaveCorrelationFunc(CInterval &AB, double (*func)(double), char *fname, double precision)
+void SaveCorrelationFunc(CInterval &AB, double (*func)(double), const char *fname, double precision)
 {
 	CMatrix A(AB.N());
 	for(int i=0; i<AB.N(); i++) A(i) = func(AB.X(i));
@@ -243,7 +239,7 @@ CMatrix::CMatrix(int m, int n)
 	assert(pData);
 }
 
-void CMatrix::Save(char *fname, bool orig_view)
+void CMatrix::Save(const char *fname, bool orig_view)
 {
 	ofstream f(fname);
 

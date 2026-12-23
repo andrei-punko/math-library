@@ -132,7 +132,7 @@ public:
 	double Max();
 	double Min();
 	
-	void Save(char *fname, bool orig_view=true);
+	void Save(const char *fname, bool orig_view=true);
 	void SwapLines(int, int);
 	void SwapCols(int, int);
 
@@ -189,7 +189,7 @@ public:
 	double getE_k();
 	double getU();
 
-	void SaveKr(char *fname, double precision=0.05);
+	void SaveKr(const char *fname, double precision=0.05);
 	double CalcForces(CMatrix &F);
 	
 	double getRecommendedTau(double gamma=0.6);
@@ -228,15 +228,15 @@ double mDET(CMatrix &A);
 
 //	Табулирование функции на заданном интервале и сохранение результатов в файл	//ИЗМЕНИТЬ НАЗВАНИЯ ФУНКЦИЙ !
 //
-void SaveFunc(CInterval &AB, double (*func)(double), char *fname);
+void SaveFunc(CInterval &AB, double (*func)(double), const char *fname);
 
 //	То же, но func(int) возвращает значение по индексу
 //
-void SaveFunc(CInterval &AB, double (*func)(int), char *fname);
+void SaveFunc(CInterval &AB, double (*func)(int), const char *fname);
 
 //	Табулирование параметрической функции
 //
-void SaveFunc(CInterval &t, double (*x)(double), double (*func)(double), char *fname);
+void SaveFunc(CInterval &t, double (*x)(double), double (*func)(double), const char *fname);
 
 //	Математическое округление
 //
@@ -244,11 +244,11 @@ double Round(double d);
 
 //	Сохранение плотности распределения (гистограммы) набора чисел с заданным шагом (шириной столбика)
 //
-void SaveCorrelationFunc(CMatrix &A, char *fname, double precision=0.05);
+void SaveCorrelationFunc(CMatrix &A, const char *fname, double precision=0.05);
 
 //	Сохранение плотности распределения (гистограммы) заданной функци на заданном интервале с заданным шагом (шириной столбика)
 //
-void SaveCorrelationFunc(CInterval &AB, double (*func)(double), char *fname, double precision=0.05);
+void SaveCorrelationFunc(CInterval &AB, double (*func)(double), const char *fname, double precision=0.05);
 
 //	))
 //
