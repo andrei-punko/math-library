@@ -8,7 +8,9 @@
 
 void CLattice::InitManual(CMatrix &XYZ)
 {
-	assert(XYZ.GetM()>=1 && XYZ.GetN()==3); (*this).XYZ = XYZ;
+	assert(XYZ.GetM()>=1 && XYZ.GetN()==3);
+	(*this).XYZ = XYZ;
+	N = XYZ.GetM();
 
 	SetTemperature();
 }
