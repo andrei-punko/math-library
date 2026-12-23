@@ -54,9 +54,9 @@ void mSOLVE(CMatrix &a, CMatrix &b, CMatrix &X)
 	{
 		int MaxNm = Curr;
 
-		//Поиск максимального элемента в столбце Curr
+		//Поиск максимального по модулю элемента в столбце Curr
 		for(int i=Curr+1; i<Size; i++)
-			if(A(i,Curr)>A(i,MaxNm)) MaxNm = i;
+			if(fabs(A(i,Curr))>fabs(A(MaxNm,Curr))) MaxNm = i;
 
 		//Перестановка строк
 		if(MaxNm!=Curr)
@@ -116,8 +116,8 @@ double mDET(CMatrix &A)
 	{
 		int MaxNm = Curr;
 
-		//Поиск максимального элемента в столбце Curr
-		for(int i=Curr+1; i<Size; i++) if(A(i,Curr)>A(i,MaxNm)) MaxNm = i;
+		//Поиск максимального по модулю элемента в столбце Curr
+		for(int i=Curr+1; i<Size; i++) if(fabs(A(i,Curr))>fabs(A(MaxNm,Curr))) MaxNm = i;
 
 		//Перестановка строк
 		if(MaxNm!=Curr)	{ A.SwapLines(Curr,MaxNm); NSw++; }
