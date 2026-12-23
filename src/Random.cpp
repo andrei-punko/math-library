@@ -15,7 +15,7 @@
 #define IR 2836
 #define MASK 123459876
 
-long SEED;
+long SEED = 1;
 
 void my_randomize()
 { 
@@ -30,7 +30,7 @@ double my_rand(double min, double max)
 	double ans;
 
 	SEED ^= MASK;
-	k = SEED/MASK;
+	k = SEED/IQ;
 	SEED = IA*(SEED - k*IQ) - IR*k;
 	if(SEED < 0) SEED += IM;
 	ans = AM*SEED;
@@ -47,7 +47,7 @@ double my_rand_norm(double Mu0, double D)
 		v1 = 2*my_rand(0,1) - 1;
 		v2 = 2*my_rand(0,1) - 1;
 		s = pow(v1,2) + pow(v2,2);
-	} while(s>=1);
+	} while(s>=1 || s==0);
 
 	return Mu0 + D*v1*sqrt(-2*log(s)/s);
 }
