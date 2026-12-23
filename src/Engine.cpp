@@ -330,7 +330,7 @@ double Round(double d)
 
 CMatrix::~CMatrix()
 {
-	if(!pData) delete [] pData;
+	delete [] pData;
 }
 
 void CMatrix::SetSize(int m, int n)		//!Память не освобождается, если L-массив УЖЕ имеет нужные размеры
@@ -339,7 +339,7 @@ void CMatrix::SetSize(int m, int n)		//!Память не освобождает
 
 	if(M!=m || N!=n)
 	{
-		if(!pData) delete [] pData;
+		delete [] pData;
 		pData = new double[(M = m)*(N = n)];
 		assert(pData);
 	}
@@ -365,9 +365,9 @@ double CMatrix::Min()
 	return Min;
 }
 
-CMatrix::CMatrix(CMatrix &M)
+CMatrix::CMatrix(CMatrix &right) : pData(0), M(0), N(0)
 {
-	*this = M;
+	*this = right;
 }
 
 void empty_func(CLattice &Lattice) {}
