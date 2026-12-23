@@ -18,7 +18,7 @@ void SolveODE(CInterval AB, double U0, double (*fn)(double, double), char *fname
 
 	ofstream f(fname); f<< x <<" "<< U <<"\n";
 
-	for(int i=0; i<=AB.N(); i++)
+	for(int i=0; i<AB.N(); i++)
 	{
 		x = AB.X(i);
 		k1 = fn(x, U);
@@ -26,7 +26,8 @@ void SolveODE(CInterval AB, double U0, double (*fn)(double, double), char *fname
 		k3 = fn(x + h/2., U + h*k2/2.);
 		k4 = fn(x + h, U + h*k3);
 
-		f<< x <<" "<< (U += h/6.*(k1 + 2*(k2+k3) + k4)) <<"\n";
+		U += h/6.*(k1 + 2*(k2+k3) + k4);
+		f<< AB.X(i+1) <<" "<< U <<"\n";
 	}
 	f.close();
 }
