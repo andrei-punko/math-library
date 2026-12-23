@@ -117,7 +117,7 @@ void CTabFunc::Conversion(int size)
 {
 	assert(size>=2);
 	
-	CMatrix nM(2, size);
+	CMatrix nM(2, size + 1);
 	CInterval AB(M.x(0), M.x(N), size);
 	
 	for(int i=0; i<=size; i++)
